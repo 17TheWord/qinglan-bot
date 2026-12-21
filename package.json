@@ -1,15 +1,14 @@
 {
-  "name": "mcqq_bot",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "qinglan-bot-docs",
+  "version": "0.2.0",
+  "description": "Documentation site for qinglan-bot",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "docs:dev": "vuepress dev docs",
     "docs:build": "vuepress build docs"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "17TheWord",
+  "license": "MIT",
   "devDependencies": {
     "@vuepress/plugin-search": "^2.0.0-beta.60",
     "vuepress": "^2.0.0-beta.60"

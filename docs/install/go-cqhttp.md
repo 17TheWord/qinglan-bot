@@ -16,6 +16,6 @@ servers:
       universal: ws://127.0.0.1:8080/onebot/v11/ws
 ```
 
-3. 在青岚Bot 所在环境的 `.env` 中启用 OneBot 适配器连接，然后启动 go-cqhttp 与青岚Bot。
+3. 如配置了访问令牌，在青岚Bot 的 `.env` 中设置 `ONEBOT_V11_ACCESS_TOKEN`；确保两边令牌一致。然后启动 go-cqhttp 与青岚Bot。
 
-4. 在群聊中发送 `/mc help` 查看管理命令。
+4. 在群聊中发送 `/mc bind <服务器名称>` 绑定当前群聊，发送 `/mc help` 查看管理命令。

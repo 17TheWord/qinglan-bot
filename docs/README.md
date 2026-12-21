@@ -8,6 +8,9 @@ actions:
 - text: 快速上手
   link: /install/
   type: primary
+- text: 功能与命令
+  link: /usage/
+  type: secondary
 
 features:
 
@@ -17,8 +20,8 @@ features:
   details: 支持 OneBot V11、QQ 官方群、QQ 频道与 Minecraft 的文本双向同步及服务器通知。
 - title: 稳定投递
   details: 多目标并发受控，单目标失败隔离并记录日志。
-- title: 多数据库
-  details: 默认 SQLite，可选 PostgreSQL，使用 Alembic 管理迁移。
+- title: 多数据库与容器
+  details: 默认 SQLite，可选 PostgreSQL，使用 Alembic 管理迁移，并提供 Docker Compose 部署方式。
 
 footer: MIT Licensed | Copyright © 2023-present 17TheWord
 

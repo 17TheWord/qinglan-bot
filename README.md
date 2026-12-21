@@ -2,6 +2,8 @@
 
 基于 [NoneBot2](https://github.com/nonebot/nonebot2) 的 Minecraft 服务器与 QQ 生态消息互通机器人。
 
+文档站点：<https://17theword.github.io/qinglan-bot/>
+
 > **0.2.0 为不兼容重写版本**：不迁移 0.1.x 的数据库与命令。启动时检测到旧版 `tb_target_map` 数据库会明确拒绝并提示先备份移走，不会自动改写。
 
 ## 功能
