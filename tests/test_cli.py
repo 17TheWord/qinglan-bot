@@ -63,6 +63,23 @@ def test_cli_db_upgrade_and_check(tmp_path):
         assert "ON DELETE CASCADE" in binding_sql
 
 
+def test_cli_db_upgrade_without_http_client_driver(tmp_path):
+    database_path = tmp_path / "minimal-driver.db"
+    env = _cli_env(database_path)
+    env["DRIVER"] = "~fastapi"
+
+    upgrade = subprocess.run(
+        [sys.executable, "-m", "qinglan_cli", "db", "upgrade"],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    assert upgrade.returncode == 0, upgrade.stdout + upgrade.stderr
+
+
 def test_cli_rejects_legacy_database_without_modifying_it(tmp_path):
     database_path = tmp_path / "legacy.db"
     with sqlite3.connect(database_path) as conn:
