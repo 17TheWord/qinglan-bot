@@ -4,7 +4,7 @@
 
 ## 更新记录
 
-- 前往 [Releases](https://github.com/17TheWord/qinglan_bot/releases/) 查看。
+- 前往 [Releases](https://github.com/17TheWord/qinglan-bot/releases/) 查看。
 
 ## 环境
 
@@ -14,6 +14,16 @@
 - 数据库：SQLAlchemy + Alembic，通过 nonebot-plugin-orm 管理；默认 SQLite，可选 PostgreSQL
 - 命令：Alconna（nonebot-plugin-alconna）
 
+## 架构概览
+
+- `core/`：领域模型、端口协议与 `BridgeService` 双向编排，不依赖具体 NoneBot 适配器。
+- `persistence/`：ORM 模型与基于 SQLAlchemy 的路由仓储。
+- `platforms/`：OneBot、QQ、Minecraft 消息解析、消息渲染与 Alconna 目标发送。
+- `commands/`：`/mc` 管理命令与权限策略。
+- `admin/`：绑定管理服务，后续 WebUI 可复用。
+- `runtime/`：容器装配、有界并发投递、数据库保护与连接状态。
+- `qinglan_cli/`：`db upgrade`、`db check`、`run` 运维命令。
+
 ## 0.2.0 说明
 
 - 不兼容 0.1.x 的数据库与旧命令，不迁移旧数据。
@@ -22,8 +32,8 @@
 
 ## 获取帮助
 
-- [Issues](https://github.com/17TheWord/qinglan_bot/issues)
-- [Pull requests](https://github.com/17TheWord/qinglan_bot/pulls)
+- [Issues](https://github.com/17TheWord/qinglan-bot/issues)
+- [Pull requests](https://github.com/17TheWord/qinglan-bot/pulls)
 
 ## 贡献与支持
 

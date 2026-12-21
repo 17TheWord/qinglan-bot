@@ -3,21 +3,21 @@ import {searchPlugin} from '@vuepress/plugin-search'
 
 module.exports = {
     title: '青岚',
-    description: '青岚Bot',
-    base: '/qinglan_bot/',
+    description: 'Minecraft 服务器与 QQ 生态消息互通机器人',
+    base: '/qinglan-bot/',
     locales: {
         '/': {
             lang: 'zh-CN',
         }
     },
-    head: [['link', {rel: 'icon', href: '/favicon.jpg'}]],
+    head: [['link', {rel: 'icon', href: '/qinglan-bot/favicon.jpg'}]],
     plugins: [
         searchPlugin({}),
     ],
     theme: defaultTheme({
         notFound: ["404 Not Found，页面丢失。"],
         backToHome: "<-回到首页",
-        repo: '17TheWord/qinglan_bot',
+        repo: '17TheWord/qinglan-bot',
         navbar: [
             {
                 text: '首页',
@@ -28,12 +28,12 @@ module.exports = {
                 link: '/install/',
             },
             {
-                text: '功能列表',
+                text: '功能与配置',
                 link: '/usage/',
             },
             {
                 text: '关于',
-                link: '/about.md',
+                link: '/about.html',
             },
         ],
 
@@ -41,16 +41,18 @@ module.exports = {
         sidebar: {
             '/install/': [
                 '/install/README.md',
-                '/install/go-cqhttp',
+                '/install/docker.md',
+                '/install/platforms.md',
+                '/install/go-cqhttp.md',
                 {
-                    text: '安装 青岚 Bot',
+                    text: '安装青岚Bot',
                     children: [
                         '/install/qinglanbot/README.md',
-                        '/install/qinglanbot/pip',
-                        '/install/qinglanbot/nonebot',
+                        '/install/qinglanbot/pip.md',
+                        '/install/qinglanbot/nonebot.md',
                     ]
                 },
-                '/install/congrats',
+                '/install/congrats.md',
             ],
             '/usage/': [
                 '/usage/README.md',
