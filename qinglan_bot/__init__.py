@@ -1,25 +1,35 @@
-from nonebot import get_driver, require
+from pathlib import Path
 
-require("nonebot_plugin_orm")
-require("nonebot_plugin_uninfo")
-require("nonebot_plugin_alconna")
-
+from nonebot import require
 from nonebot.plugin import PluginMetadata
 
+require("nonebot_plugin_orm")
+require("nonebot_plugin_alconna")
+
+from nonebot_plugin_orm import plugin_config as orm_config
+
 from .config import Config
-from .service import target_service
+from .runtime.database import configure_database, reject_legacy_database
 
-driver = get_driver()
-
-driver.on_startup(target_service.load)
-
+configure_database()
+reject_legacy_database(orm_config.sqlalchemy_database_url)
+orm_config.alembic_version_locations = {
+    "qinglan_bot": Path(__file__).parent / "migrations"
+}
 
 __plugin_meta__ = PluginMetadata(
     name="青岚Bot",
     description="基于NoneBot2与鹊桥的Minecraft Server消息互通机器人",
-    homepage="https://github.com/17TheWord/qinglan_bot",
-    usage="配置完成后在群聊发送消息即可同步至 Minecraft 服务器",
+    homepage="https://github.com/17TheWord/qinglan-bot",
+    usage="在已绑定服务器互通聊天中使用 /mc help 查看管理命令",
     config=Config,
     type="application",
+    supported_adapters={
+        "nonebot.adapters.onebot.v11",
+        "nonebot.adapters.qq",
+        "nonebot.adapters.minecraft",
+    },
 )
-from . import plugins as plugins
+
+from . import commands as commands
+from . import handlers as handlers

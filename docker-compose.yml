@@ -1,0 +1,16 @@
+services:
+  qinglan-bot:
+    build: .
+    image: qinglan-bot:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SQLALCHEMY_DATABASE_URL: sqlite+aiosqlite:////data/qinglan.db
+    volumes:
+      - qinglan-data:/data
+    ports:
+      - "8080:8080"
+
+volumes:
+  qinglan-data:

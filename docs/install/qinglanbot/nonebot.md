@@ -1,14 +1,24 @@
-# 从 NoneBot2 插件商店安装（适用于 NoneBot2 用户）
+# 作为 NoneBot2 插件安装
 
-1. 使用 `nb-cli` 命令从 [NoneBot2 商店](https://v2.nonebot.dev/store.html) 安装。
+1. 在现有 NoneBot2 项目中安装：
 
-    ```sh
+   ```bash
+   uv add qinglan-bot
+   ```
 
-    nb plugin install qinglan-bot
+2. 启用所需适配器：`nonebot-adapter-onebot`、`nonebot-adapter-qq`、`nonebot-adapter-minecraft`，并在配置中设置对应的连接方式。
 
-    ```
+3. 可选：指定数据库连接。默认由 nonebot-plugin-orm 使用本地数据目录中的 SQLite：
 
-2. （可选）在 bot 根目录的 `.env.*` 文件中，添加 `MC_QQ_DIR="储存路径"` （不设置默认为 `./data/`）设置 青岚Bot 数据文件的存储路径。
+   ```dotenv
+   SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:///./data/qinglan.db
+   ```
 
+4. 在部署前执行数据库迁移与检查：
 
-3. 安装完成后启动 `NoneBot2 项目` 即可使用。
+   ```bash
+   qinglan-bot db upgrade
+   qinglan-bot db check
+   ```
+
+5. 启动 NoneBot 项目。若目标服务器已连接，可在群聊或频道中使用 `/mc bind <服务器>` 建立绑定。

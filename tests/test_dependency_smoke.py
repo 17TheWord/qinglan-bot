@@ -1,75 +1,63 @@
-import asyncio
+from nonebug import App
 
 
-def test_dependency_smoke_plugin_storage_and_unimessage():
+async def test_dependency_smoke_plugin_storage_and_unimessage(app: App):
     import nonebot
-    from nonebot.adapters.minecraft import Adapter as MinecraftAdapter
     from nonebot.adapters.onebot.v11 import Adapter as OneBotAdapter
-    from nonebot.adapters.qq import Adapter as QQAdapter
-
-    driver = nonebot.get_driver()
-    driver.register_adapter(MinecraftAdapter)
-    driver.register_adapter(OneBotAdapter)
-    driver.register_adapter(QQAdapter)
-
-    loaded_plugins = nonebot.load_from_toml("pyproject.toml")
-    assert "qinglan_bot" in {plugin.name for plugin in loaded_plugins}
-
-    from async_asgi_testclient import TestClient
-    from nonebot.adapters.onebot.v11 import Adapter as OBAdapter
     from nonebot.adapters.onebot.v11 import Bot as OneBot
     from nonebot_plugin_alconna import Target, UniMessage
-    from nonebot_plugin_alconna.uniseg.constraint import SupportAdapter, SupportScope
+    from nonebot_plugin_alconna.uniseg.constraint import (
+        SupportAdapter,
+        SupportScope,
+    )
 
-    async def scenario():
-        lifespan = TestClient(driver.asgi)
-        await lifespan.__aenter__()
-        try:
-            from qinglan_bot.service import target_service
+    from qinglan_bot.core.models import EndpointRef
+    from qinglan_bot.persistence.repositories import SqlAlchemyRouteStore
+    from qinglan_bot.platforms.alconna_adapter import endpoint_to_target
 
-            target = Target(
-                id="1234567890",
-                self_id="123456789",
-                adapter=SupportAdapter.onebot11,
-                platform="qq",
-                scope=SupportScope.qq_client,
+    store = SqlAlchemyRouteStore()
+    ref = EndpointRef(
+        adapter="onebot",
+        bot_id="123456789",
+        scene="group",
+        conversation_id="1234567890",
+    )
+    await store.bind(ref, "Server")
+
+    endpoints = await store.endpoints_for_server("Server")
+    assert len(endpoints) == 1
+    endpoint = endpoints[0]
+    target = endpoint_to_target(endpoint)
+    assert isinstance(target, Target)
+    assert target.adapter is SupportAdapter.onebot11
+    assert target.scope is SupportScope.qq_client
+
+    restored_target = Target.load(target.dump())
+    assert restored_target == target
+
+    calls = []
+
+    class RecordingOneBot(OneBot):
+        async def send_msg(
+            self, *, message_type=None, group_id=None, message, **kwargs
+        ):
+            calls.append(
+                {
+                    "message_type": message_type,
+                    "group_id": group_id,
+                    "message": message,
+                }
             )
-            restored_target = Target.load(target.dump())
-            assert restored_target == target
+            return {"message_id": 1}
 
-            await target_service.add_mapping("Server", target)
-            assert target_service.get_servers(restored_target) == {"Server"}
-            await target_service.remove_mapping("Server", target)
-            assert target_service.get_servers(restored_target) == set()
-
-            calls = []
-
-            class RecordingOneBot(OneBot):
-                async def send_msg(
-                    self, *, message_type=None, group_id=None, message, **kwargs
-                ):
-                    calls.append(
-                        {
-                            "message_type": message_type,
-                            "group_id": group_id,
-                            "message": message,
-                            "kwargs": kwargs,
-                        }
-                    )
-                    return {"message_id": 1}
-
-            adapter = nonebot.get_adapter(OBAdapter)
-            bot = RecordingOneBot(adapter, "123456789")
-            adapter.bot_connect(bot)
-            try:
-                await UniMessage("ping").send(target=target)
-            finally:
-                adapter.bot_disconnect(bot)
-
-            assert len(calls) == 1
-            assert calls[0]["group_id"] == 1234567890
-            assert str(calls[0]["message"]) == "ping"
+    async with app.test_api():
+        adapter = nonebot.get_adapter(OneBotAdapter)
+        bot = RecordingOneBot(adapter, "123456789")
+        adapter.bot_connect(bot)
+        try:
+            await UniMessage("ping").send(target=target)
         finally:
-            await lifespan.__aexit__(None, None, None)
+            adapter.bot_disconnect(bot)
 
-    asyncio.run(scenario())
+    assert calls[0]["group_id"] == 1234567890
+    assert str(calls[0]["message"]) == "ping"
