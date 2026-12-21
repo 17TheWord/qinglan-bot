@@ -1,7 +1,7 @@
 import asyncio
 
 from nonebot import logger, on_message
-from nonebot.adapters.minecraft import BaseChatEvent
+from nonebot.adapters.minecraft import PlayerChatEvent
 from nonebot_plugin_alconna import UniMessage
 
 from ...service import target_service
@@ -10,7 +10,7 @@ on_mc_msg = on_message(priority=10)
 
 
 @on_mc_msg.handle()
-async def handle_mc_message(event: BaseChatEvent):
+async def handle_mc_message(event: PlayerChatEvent):
     server_name = event.server_name
     logger.debug(f"[MC消息] 来自服务器: {server_name}，消息内容: {event.message}")
 

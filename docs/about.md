@@ -12,7 +12,7 @@
 
 ## NoneBot 端
 
-- Python版本：`Python3.9` ~ `Python3.10`，
+- Python版本：`Python3.12` 及以上（推荐 `Python3.14`），
 - `Python3.8` 并未进行测试
 
 - 依赖
