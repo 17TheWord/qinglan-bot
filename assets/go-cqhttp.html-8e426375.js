@@ -1,1 +1,0 @@
-const t=JSON.parse('{"key":"v-4226f46b","path":"/install/go-cqhttp.html","title":"安装 go-cqhttp","lang":"zh-CN","frontmatter":{},"headers":[],"git":{"updatedTime":1696736562000,"contributors":[{"name":"17TheWord","email":"54731914+17TheWord@users.noreply.github.com","commits":1}]},"filePathRelative":"install/go-cqhttp.md"}');export{t as data};

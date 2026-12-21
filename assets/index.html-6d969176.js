@@ -1,1 +1,0 @@
-const t=JSON.parse('{"key":"v-10811026","path":"/install/","title":"前言","lang":"zh-CN","frontmatter":{},"headers":[],"git":{"updatedTime":1696736562000,"contributors":[{"name":"17TheWord","email":"54731914+17TheWord@users.noreply.github.com","commits":1}]},"filePathRelative":"install/README.md"}');export{t as data};
