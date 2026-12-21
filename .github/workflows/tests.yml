@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python environment
+        uses: ./.github/actions/setup-python
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run tests
+        run: uv run --no-sync pytest -q
+
+  test-postgres:
+    name: Tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qinglan
+          POSTGRES_PASSWORD: qinglan
+          POSTGRES_DB: qinglan
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U qinglan -d qinglan"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://qinglan:qinglan@localhost:5432/qinglan
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python environment
+        uses: ./.github/actions/setup-python
+
+      - name: Run database migrations
+        env:
+          SQLALCHEMY_DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: uv run --no-sync qinglan-bot db upgrade
+
+      - name: Run tests
+        run: uv run --no-sync pytest -q

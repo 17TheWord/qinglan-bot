@@ -2,7 +2,7 @@
 
 ::: warning 前提条件
 青岚 Bot 基于 [NoneBot2](https://github.com/nonebot/nonebot2) 开发，因此依赖于 [Python](https://www.python.org/downloads/)。  
-Python 版本请选择 Python3.9 / Python3.10（Python3.8 暂未测试）  
+Python 版本请选择 Python3.12 及以上（推荐 Python3.14）
 不会安装 Python 的可以参考 [廖雪峰的教程](https://www.liaoxuefeng.com/wiki/1016959663602400/1016959856222624)。
 :::
 

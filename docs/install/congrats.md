@@ -1,13 +1,11 @@
 # 恭喜
 
-至此，你已经成功安装了 MCQQ Bot。
+至此，你已经成功安装了青岚Bot。
 
-现在向它发送 `帮助` 开始使用吧，群里使用需要先 @机器人（`@MCQQBot mcqq帮助`）。
+在已连接的群聊或 QQ 频道中发送 `/mc help` 查看管理命令；私聊仅 SUPERUSER 可管理。
 
-::: tip 发了帮助没反应？
-帮助菜单属于长文本消息，可能遭到了 tx 风控。
+::: tip 提示
+管理命令需要机器人的平台账号具备对应权限；首次使用请先确认 Minecraft 服务器已连接，再使用 `/mc bind <服务器>` 绑定当前聊天。
 :::
 
-如果对功能内容有疑问可以查阅 [功能列表](/usage/) 。
-
-部署遇到问题可以加 [QQ 群（722531777）](https://qm.qq.com/cgi-bin/qm/qr?k=jzRsb-J2CZJmZyp8_mld2wyle4Khh35y&jump_from=webapi&authKey=chwHKxBT2evRCgBquFEN1cPZPUFZVhGtrZa0zq2ReFF3dVyJFSYe/w4CjMFWFOdB)。
+如果对功能内容有疑问可以查阅 [功能列表](/usage/)。

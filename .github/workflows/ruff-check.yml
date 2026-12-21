@@ -3,7 +3,7 @@ name: Ruff Lint
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
 
 jobs:
@@ -13,5 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Ruff Lint
-        uses: chartboost/ruff-action@v1
+      - name: Setup Python environment
+        uses: ./.github/actions/setup-python
+
+      - name: Check lint and formatting
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .

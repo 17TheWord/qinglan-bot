@@ -1,43 +1,34 @@
-# 脚手架安装（推荐）
+# 使用 uv 或 pip 安装
 
-1. 打开终端，并选择一个文件夹用来存放数据。
+1. 准备一个空目录存放 Bot 配置与数据，并安装 Python 3.12 及以上版本（推荐 3.14）。
 
-   ::: tip Windows 用户可以这么做
-   打开一个文件夹，对着文件夹内空白处，按住 shift 同时单击鼠标右键 -> 在此处打开 Powershell/命令 窗口。
-   :::
+2. 安装青岚Bot：
 
-2. 在终端内输入以下命令安装脚手架。
-
-   :::: code-group
-   ::: code-group-item pip
-
-    ```sh
-    pip install qinglan-bot
-    ```
-   :::
-   ::::
-
-   ::: tip 下载慢可以尝试清华源
-   <CodeGroup>
-   <CodeGroupItem title="pip">
-
-    ```sh
-    pip install qinglan-bot -i https://pypi.tuna.tsinghua.edu.cn/simple/
-    ```
-    </CodeGroupItem>
-    </CodeGroup>
-    :::
-
-3. 启动 青岚 Bot。
-   在空文件夹下输入命令
-    ```sh
-    ql run
-    ```
-4. 登录机器人账号（若采用插件版 go-cqhttp，则可如下执行）
- 
-   看到这样一条日志后，即可前往 [http://127.0.0.1:8080/go-cqhttp/](http://127.0.0.1:8080/go-cqhttp/) 登录机器人账号了
-   ```log
-   [INFO] nonebot_plugin_gocqhttp | Startup complete, Web UI has served to http://127.0.0.1:8080/go-cqhttp/
+   ```bash
+   uv add qinglan-bot
    ```
 
-> 以后启动只需在**相同文件夹**内执行启动命令即可
+   或：
+
+   ```bash
+   pip install qinglan-bot
+   ```
+
+3. 在目录中创建 `.env`，配置 NoneBot 驱动、超级用户与适配器连接。示例：
+
+   ```dotenv
+   DRIVER=~fastapi+~httpx+~websockets
+   SUPERUSERS=["你的QQ号"]
+   SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:///./data/qinglan.db
+   ```
+
+   在配置中启用对应的 OneBot V11 / QQ / Minecraft 适配器并连接 Minecraft 端。
+
+4. 初始化数据库并启动：
+
+   ```bash
+   uv run qinglan-bot db upgrade
+   uv run qinglan-bot run
+   ```
+
+5. 在已连接的群聊或 QQ 频道中发送 `/mc help` 查看管理命令。

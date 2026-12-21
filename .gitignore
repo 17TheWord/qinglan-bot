@@ -2,7 +2,7 @@
 .venv/
 .vscode/
 data/
-migrations/
+/migrations/
 .env.prod
 
 # Byte-compiled / optimized / DLL files

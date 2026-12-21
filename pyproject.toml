@@ -1,41 +1,68 @@
 [project]
 name = "qinglan-bot"
-version = "0.1.7"
+version = "0.2.0"
 description = "基于NoneBot2与鹊桥的Minecraft Server消息互通机器人"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12,<4"
 dependencies = [
-    "nonebot-adapter-minecraft>=1.5.1",
-    "nonebot-plugin-alconna>=0.59.3",
-    "nonebot-plugin-orm[sqlite]>=0.8.2",
-    "nonebot-plugin-uninfo>=0.9.0",
-    "nonebot2[fastapi,httpx,websockets]>=2.4.2,<3",
+    "nonebot-adapter-minecraft>=1.9.0",
+    "nonebot-adapter-onebot>=2.4.6",
+    "nonebot-adapter-qq>=1.7.4",
+    "nonebot-plugin-alconna>=0.62.1",
+    "nonebot-plugin-orm[sqlite]>=0.8.4",
+    "nonebot2[fastapi,httpx,websockets]>=2.5.0,<3",
 ]
+
+[project.optional-dependencies]
+postgres = ["nonebot-plugin-orm[postgresql,asyncpg]>=0.8.4"]
+
+[project.scripts]
+qinglan-bot = "qinglan_cli:main"
 
 [dependency-groups]
 dev = [
-    "nb-cli>=1.4.2",
-    "nonebot-adapter-onebot>=2.4.6",
-    "nonebot-adapter-qq>=1.6.5",
-    "nonebug>=0.4.3",
-    "pre-commit>=4.2.0",
-    "ruff>=0.12.7",
+    "nb-cli>=1.7.4",
+    "nonebug>=0.4.4",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.8",
 ]
-test = ["pytest>=8.4.1", "pytest-cov>=6.2.1"]
+test = ["pytest>=9.2.0", "pytest-asyncio>=1.2.0", "pytest-cov>=7.1.0"]
 
 [tool.nonebot]
-adapters = [
-    { name = "Minecraft", module_name = "nonebot.adapters.minecraft" },
-    { name = "QQ", module_name = "nonebot.adapters.qq" },
-    { name = "OneBot V11", module_name = "nonebot.adapters.onebot.v11" },
-]
-plugins = ["qinglan_bot"]
 plugin_dirs = []
 builtin_plugins = []
 
+[tool.nonebot.plugins]
+"@local" = []
+qinglan-bot = ["qinglan_bot"]
+
+[tool.nonebot.adapters]
+"@local" = []
+nonebot-adapter-minecraft = [{name = "Minecraft", module_name = "nonebot.adapters.minecraft"}]
+nonebot-adapter-qq = [{name = "QQ", module_name = "nonebot.adapters.qq"}]
+nonebot-adapter-onebot = [{name = "OneBot V11", module_name = "nonebot.adapters.onebot.v11"}]
+
+[tool.uv]
+default-groups = ["dev", "test"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qinglan_bot", "qinglan_cli"]
+
+[tool.hatch.build.targets.sdist]
+include = ["qinglan_bot", "qinglan_cli", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = [
