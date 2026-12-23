@@ -1,1 +1,0 @@
-const t=JSON.parse('{"key":"v-63c69a05","path":"/install/qinglanbot/pip.html","title":"使用 uv 或 pip 安装","lang":"zh-CN","frontmatter":{},"headers":[],"git":{"updatedTime":1797862464000,"contributors":[{"name":"17TheWord","email":"17theword@gmail.com","commits":1}]},"filePathRelative":"install/qinglanbot/pip.md"}');export{t as data};

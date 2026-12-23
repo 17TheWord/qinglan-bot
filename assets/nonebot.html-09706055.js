@@ -1,1 +1,0 @@
-const t=JSON.parse('{"key":"v-7c3cf98d","path":"/install/qinglanbot/nonebot.html","title":"作为 NoneBot2 插件安装","lang":"zh-CN","frontmatter":{},"headers":[],"git":{"updatedTime":1797862464000,"contributors":[{"name":"17TheWord","email":"17theword@gmail.com","commits":1}]},"filePathRelative":"install/qinglanbot/nonebot.md"}');export{t as data};

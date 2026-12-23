@@ -1,1 +1,0 @@
-const t=JSON.parse('{"key":"v-4226f46b","path":"/install/go-cqhttp.html","title":"配置 OneBot V11 连接（go-cqhttp 示例）","lang":"zh-CN","frontmatter":{},"headers":[],"git":{"updatedTime":1797862464000,"contributors":[{"name":"17TheWord","email":"17theword@gmail.com","commits":1}]},"filePathRelative":"install/go-cqhttp.md"}');export{t as data};
