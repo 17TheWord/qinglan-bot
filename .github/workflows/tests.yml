@@ -15,7 +15,7 @@ jobs:
       matrix:
         python-version: ["3.12", "3.14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python environment
         uses: ./.github/actions/setup-python
@@ -45,7 +45,7 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql+psycopg://qinglan:qinglan@localhost:5432/qinglan
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python environment
         uses: ./.github/actions/setup-python
